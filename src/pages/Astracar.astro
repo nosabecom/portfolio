@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#e2e4e1"/>
+<title>Astra 72 GT • Nosa</title>
+<style is:global>
+*{box-sizing:border-box}
+body{min-height:100dvh;margin:0;background:radial-gradient(ellipse 84% 60% at 46% 32%,#fcfcf8,#e3e6e4 63%,#c4cacb 100%);color:#142120;font:14px Arial,sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;touch-action:none;width:100%;height:100%;cursor:grab}
+#stage:active{cursor:grabbing}
+header,footer{position:fixed;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+header{top:5%}footer{bottom:5%}
+nav,button,.paint{pointer-events:auto}
+h1{margin:0;font:italic 950 clamp(26px,3vw,50px)/1 'Arial Black',Arial,sans-serif;letter-spacing:-.07em;transform:skew(-5deg)}
+h1 span{color:#09655d;font-weight:500;letter-spacing:-.08em}
+.sub{font-size:10px;font-weight:700;letter-spacing:.23em;margin-top:8px}
+button{font:600 13px Arial,sans-serif;background:transparent;cursor:pointer;color:inherit;border:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;border-radius:30px;padding:0 17px;transition:background .15s}
+button:hover{background:#ffffffa0}
+button[aria-pressed=true]{color:white;background:#192725}
+button:focus-visible{outline:3px solid #df8021;outline-offset:3px}
+nav{display:flex;gap:3px;align-items:center}
+nav.views{background:#ffffffe0;box-shadow:0 4px 24px #14212010;border-radius:32px;padding:5px;position:absolute;left:50%;transform:translateX(-50%)}
+.tools button{border:1px solid #17252429;padding:0;width:43px}
+.tools{gap:9px}
+.tools #save{width:auto;padding:0 19px;background:#162522;color:white;border:none}
+.tools #save:hover{background:#086258}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#colors{display:flex;gap:11px;margin-top:12px}
+#colors button{height:28px;width:28px;padding:0;box-shadow:inset 0 0 0 1px #0002,inset 1px 4px 7px #fff2,inset 0 -5px 6px #0002;outline-offset:3px}
+#colors button[aria-pressed=true]{outline:1.7px solid #182425}
+#colors button:hover{transform:scale(1.08)}
+.hint{font-size:12px;line-height:1.8;color:#384543;text-align:right}
+#status{position:fixed;left:50%;top:49%;transform:translate(-50%,-50%);text-align:center}
+.close h1,.close h1 span,.close .sub,.close .hint{color:white;text-shadow:0 1px 5px #0008}
+.close header,.close footer{isolation:isolate}
+.close header:before,.close footer:before{content:'';position:absolute;inset:-12vh -6vw -5vh;z-index:-1;background:linear-gradient(#0b1519c9,transparent)}
+.close footer:before{inset:-6vh -6vw -10vh;transform:rotate(180deg)}
+.close .tools button[aria-pressed=false]{background:#ffffffe0}
+.close #colors button[aria-pressed=true]{outline-color:white}
+@media(max-width:1000px){.hint{display:none}nav.views{left:auto;right:0;transform:none}}
+@media(max-width:740px){
+header,footer{left:5%;right:5%}header{top:max(23px,4%)}footer{bottom:max(24px,5%);flex-direction:column;gap:26px}
+.sub{font-size:8px}.tools{gap:5px}.tools button,.tools #save{width:36px;height:36px;padding:0}.tools span{display:none}
+nav.views{position:static;width:min(100%,480px);justify-content:space-between}
+.views button{font-size:12px;padding:0 2.8%;height:37px}
+.paint{text-align:center}.paint .sub{font-size:10px}
+}
+@media(max-height:530px){.sub,.hint{display:none}footer{bottom:3%;flex-direction:row;gap:10px}header{top:3%}#colors{margin:0;gap:8px}#colors button{width:20px;height:20px}.views button{font-size:11px;padding:0 10px;height:30px}nav.views{width:auto}}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="Interactive 3D model of the Astra 72 GT. Drag to orbit and scroll or pinch to zoom."></canvas>
+<div id="status" role="status">Building the Astra…</div>
+<header>
+<div><h1>ASTRA <span>72 GT</span></h1><div class="sub">BY NOSA &nbsp; / &nbsp; FASTBACK</div></div>
+<nav class="tools" aria-label="Tools">
+<button id="lights" title="Headlights" aria-label="Headlights" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M11 5Q22 5 22 12T11 19Q8 12 11 5ZM6 7H2M6 12H1M6 17H2"/></svg></button>
+<button id="spin" title="Auto rotate" aria-label="Auto rotate" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 7C-2 8-1 17 12 17S26 8 15 7m-3 7-3 3 3 3"/></svg></button>
+<button id="save" title="Download 3D model (.glb)" aria-label="Download 3D model"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Get model</span></button>
+</nav>
+</header>
+<footer>
+<div class="paint"><div class="sub" id="finish">PETROL GREEN</div><div id="colors"></div></div>
+<nav class="views" aria-label="Camera views"><button aria-pressed="true">Hero</button><button>Side</button><button>Rear</button><button>Wheel</button><button>Cabin</button></nav>
+<div class="hint">Drag to orbit<br/>Scroll or pinch to zoom</div>
+</footer>
+<script>import '../astracar/view.js'</script>
+</body>
+</html>
