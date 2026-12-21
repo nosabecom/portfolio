@@ -7,7 +7,7 @@ function createGrinder(engine) {
     fitCamera, camMove, setCam, screenOf, planeHit, clamp, smooth, lerp, rand, spawn,
     setMood, updateFace, poseArms, poseLegs, disposeModel, binPieceFrom, binRestack,
     saveBin, controls, say, updateCount, gameText, displayLevelLabels, $ } = engine;
-  const capacity = 2, travel = 1.05;
+  const capacity = 10, travel = 1.05;
   const size = () => BINS.items.length + BINS.overflow.length;
   const full = () => size() >= capacity || (BINS.grinding && size() > 0);
   const gauge = $('#binGauge');
