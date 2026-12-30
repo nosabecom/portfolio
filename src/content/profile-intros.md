@@ -1,13 +1,23 @@
 - electrical engineering enjoyer
-- "I been on the road for a long time / Tryna get the bread so my family go survive" - Rema
+- "I been on the road for a long time / Tryna get the bread so my family go survive" ~ Rema
 - I'm on a mad ting
 - Walk in to the spot with all these bands on me
 - building thingies, brb! 🔨
 - future semiconductor eng
 - pls don't make me use linkedin 🥺
-- "She cast her ballot at my polling station till my result early" - @ottawaisms on X
-- discord should slack
+- "She cast her ballot at my polling station till my result early" ~ @ottawaisms on X
+- slack should discord
 - memory industry never seen ME thats why
 - calling it SI is so dumb
-- why your skin orange? thats the real problem
+- why his skin orange? thats the real problem
+- once you go pro you can never be a plus
+- chudmaxxing all the way to the bank
+- catch flights, never feelings
+- on groq not grok (but bot good tho)
+- "i’m hearing reports it’s over, but i’m feeling we’re incredibly back?" ~ @log4j on X
+- I love being neurodivergent. It's awful.
+- if your not technical, ngmi.
+- It's ok, we wont jump you. :)
+- jump out that house fool
+- go where your curiosity takes you
 - bro why you looking at me so much? go outside nerd
